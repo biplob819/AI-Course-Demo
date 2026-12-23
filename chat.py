@@ -1,14 +1,17 @@
-"""Chat with Qwen in the terminal. Run: uv run chat.py"""
+"""Chat with GPT in the terminal. Run: uv run chat.py"""
 from openai import OpenAIError
 
-import qwen
+import gpt
 
 
 def main() -> None:
-    client, model = qwen.client(), qwen.model()
+    try:
+        client = gpt.client()
+    except OpenAIError as error:
+        raise SystemExit(str(error)) from None
     system = {"role": "system", "content": "You are a helpful assistant."}
     messages = []
-    print(f"Chatting with {model}. Type 'exit' to stop.")
+    print(f"Chatting with {gpt.model()}. Type 'exit' to stop.")
     while True:
         try:
             text = input("\nYou: ").strip()
@@ -20,13 +23,10 @@ def main() -> None:
         if not text:
             continue
         messages.append({"role": "user", "content": text})
-        print("Qwen: ", end="", flush=True)
+        print("ChatGPT: ", end="", flush=True)
         try:
-            # Not streamed: some gateways in front of Qwen do not support stream=True.
-            # Only recent messages are sent, so long chats fit a small (8,192 token) context window.
-            response = client.chat.completions.create(
-                model=model, messages=[system, *messages[-9:]], max_tokens=1000)
-            reply = response.choices[0].message.content or ""
+            # Only recent messages are sent to keep the request context bounded.
+            reply = gpt.complete(client, [system, *messages[-9:]], limit=1000)
             print(reply)
         except OpenAIError as error:
             print(f"\nRequest failed: {error}")
