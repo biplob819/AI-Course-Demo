@@ -1,69 +1,65 @@
-# AI Course Demo: connect to a Qwen API
+# GPT API Demo
 
-Connect to a self-hosted Qwen model from your terminal, then from Python. You need the **server address** and **API key** shared with you. Steps 1 to 5 are for Mac and Linux. On Windows, go to [Windows steps](#windows-steps-powershell).
+Connect to an OpenAI GPT model using your API key. The project uses the official
+OpenAI API and Python SDK.
 
 ```
-AI-Course-Demo/
-├── .env.example    template for your settings
-├── .env            your settings and key (you create this; Git ignores it)
-├── qwen.py         the shared connection to Qwen
-├── check.py        tests the connection
-├── chat.py         a simple terminal chat
-├── claude-qwen     optional: runs Claude Code on Qwen
-└── pyproject.toml  the Python packages needed
+├── .env.example  template for your settings
+├── .env          your settings and API key (you create this; Git ignores it)
+├── gpt.py        shared OpenAI API client
+├── check.py      tests the API key and model
+├── chat.py       a simple terminal chat
+└── pyproject.toml
 ```
 
-## Step 1: Get the code
+## 1. Get the code
 
 ```bash
 git clone https://github.com/biplob819/AI-Course-Demo.git
 cd AI-Course-Demo
 ```
 
-## Step 2: Add your settings
+## 2. Add your API key
+
+For a one-time connection, skip the file setup and run the commands in step 3.
+Each script prompts for a hidden key in the terminal if no key is configured.
+The prompt does not save your key.
+
+To reuse a key across runs, set OPENAI_API_KEY in your environment or use the
+local .env file described below.
+
+Create an API key at [OpenAI API keys](https://platform.openai.com/api-keys).
+API usage may require billing to be set up separately from a ChatGPT subscription.
 
 ```bash
 cp .env.example .env
 nano .env
 ```
 
-Fill in `QWEN_BASE_URL` and `QWEN_API_KEY`, with no spaces around `=`. The address stops **before** `/chat/completions`, for example `http://SERVER_IP:443/api1`. In nano, press Ctrl+O then Enter to save, and Ctrl+X to exit.
+Set `OPENAI_API_KEY` to your key. `OPENAI_MODEL` defaults to `gpt-4o-mini`;
+change it to another model available to your account if you prefer. Save with
+Ctrl+O, Enter, then Ctrl+X.
 
-## Step 3: Call Qwen without any code
+## 3. Test the connection and chat
 
-Load your settings into this terminal window, then send a question:
-
-```bash
-set -a; source .env; set +a
-
-curl -sS --max-time 60 "$QWEN_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $QWEN_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"'"$QWEN_MODEL"'","messages":[{"role":"user","content":"Explain what a GPU does in simple terms"}],"max_tokens":200,"temperature":0.7}'
-```
-
-You should get JSON back. The answer is in `choices` → `message` → `content`. To see only the answer, install [jq](https://jqlang.org) and add `| jq -r '.choices[0].message.content'` to the end.
-
-## Step 4: Call Qwen from Python
-
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs the Python packages for you. Then run:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
 
 ```bash
 uv run check.py
 uv run chat.py
 ```
 
-`check.py` should end with `Demo app: ready`. In the chat, type `exit` to stop.
+`check.py` should report `OK OpenAI API`. In the chat, type `exit` to stop.
 
-## Step 5: Use Qwen in your own code
+## 4. Use GPT in your own code
 
-Create a file such as `my_app.py` in this folder and run it with `uv run my_app.py`:
+Create `my_app.py` in this folder and run it with `uv run my_app.py`:
 
 ```python
-import qwen
+import gpt
 
-reply = qwen.client().chat.completions.create(
-    model=qwen.model(),
+reply = gpt.client().chat.completions.create(
+    model=gpt.model(),
     messages=[{"role": "user", "content": "Give me three names for a coffee shop"}],
     max_tokens=200,
 )
@@ -72,16 +68,14 @@ print(reply.choices[0].message.content)
 
 ## Windows steps (PowerShell)
 
-Open **PowerShell** from the Start menu. You do not need WSL.
-
-**1. Install Git and uv.** Then close PowerShell and open it again, so it can find them.
+Install Git and uv, then close and reopen PowerShell:
 
 ```powershell
 winget install --id Git.Git -e --source winget
 winget install --id astral-sh.uv -e --source winget
 ```
 
-**2. Get the code**
+Clone the project:
 
 ```powershell
 cd ~
@@ -89,48 +83,31 @@ git clone https://github.com/biplob819/AI-Course-Demo.git
 cd AI-Course-Demo
 ```
 
-**3. Add your settings.** Fill in `QWEN_BASE_URL` and `QWEN_API_KEY`, save, and close Notepad.
+Create `.env`, enter your key, and save:
 
 ```powershell
 Copy-Item .env.example .env
 notepad .env
 ```
 
-**4. Call Qwen without any code.** The first command loads your settings into this window. The rest send a question and print the answer.
-
-```powershell
-Get-Content .env | Where-Object { $_ -match '^[A-Z_]+=' } | ForEach-Object { $name, $value = $_ -split '=', 2; Set-Item "Env:$name" $value.Trim() }
-
-$body = @{ model = $env:QWEN_MODEL; max_tokens = 200; messages = @(@{ role = "user"; content = "Explain what a GPU does in simple terms" }) } | ConvertTo-Json -Depth 5
-$reply = Invoke-RestMethod -Method Post -Uri "$env:QWEN_BASE_URL/chat/completions" -Headers @{ Authorization = "Bearer $env:QWEN_API_KEY" } -ContentType "application/json" -Body $body -TimeoutSec 60
-$reply.choices[0].message.content
-```
-
-**5. Call Qwen from Python**
+Then run:
 
 ```powershell
 uv run check.py
 uv run chat.py
 ```
 
-`check.py` should end with `Demo app: ready`. In the chat, type `exit` to stop. Step 5 above (your own code) works the same on Windows.
-
-## If something goes wrong
+## Troubleshooting
 
 | What you see | What to do |
 |---|---|
-| `401` or `403` | Check `QWEN_API_KEY` for a typo or extra space. |
-| `404` or `Not Found` | Check that `QWEN_BASE_URL` includes the path, such as `/api1`, and not `/chat/completions`. |
-| Timeout or connection refused | The server may be off, or your network may be blocking it. |
-| `Upstream failure` | The gateway may not support `stream=True`. Leave it out. |
-| You changed `.env` but the direct call uses the old value | Load your settings again: `set -a; source .env; set +a` on Mac or Linux, or the `Get-Content .env` line on Windows. |
-| `cd: no such file or directory` or `Cannot find path` | Run `git clone` first, or you may already be inside the folder. Check with `pwd`. |
-| `winget`, `git` or `uv` is not recognized | Close and reopen PowerShell. If it still fails, install from [git-scm.com](https://git-scm.com/downloads/win) or the [uv site](https://docs.astral.sh/uv/getting-started/installation/). |
+| `401` or `Incorrect API key` | Check `OPENAI_API_KEY` for a typo or extra space. |
+| `429` or a quota/billing error | Check your API billing and usage limits in the OpenAI platform. |
+| Model not found or access denied | Set `OPENAI_MODEL` to a model available to your API account. |
+| `OPENAI_API_KEY is empty` | Add your key to `.env` in the project folder. |
+| `uv` is not recognized | Install uv and reopen your terminal. |
 
 ## Keep your key safe
 
-Never commit `.env` or paste your key into code, chat or screenshots. If the address starts with `http://`, traffic is not encrypted, so do not send private data.
-
-## Optional: Claude Code on Qwen
-
-`./claude-qwen` (Mac, Linux or WSL) runs Claude Code on your server, but only if the server has the Anthropic-style `/v1/messages` API with tool calling, and a context window of about 64,000 tokens or more. `check.py` tells you whether the API is there. Anthropic does not support running Claude Code on other models.
+Never commit `.env` or paste your API key into code, chat, or screenshots.
+Keep the key private and revoke it if it is exposed.

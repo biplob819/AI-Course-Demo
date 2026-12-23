@@ -1,10 +1,9 @@
 [project]
 name = "ai-course-demo"
 version = "0.1.0"
-description = "Demo app on a self-hosted Qwen model"
+description = "Demo app using the OpenAI API"
 requires-python = ">=3.10"
 dependencies = [
-    "httpx>=0.27",
     "openai>=1.50",
     "python-dotenv>=1.0",
 ]
