@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './Celebration.css'
 
-const CONFETTI_COLORS = ['#ffd166', '#ff5d5d', '#4fd1b5', '#7cc4ff', '#ffffff', '#ff9ecb']
+const CONFETTI_COLORS = ['#4f8cff', '#9b5cff', '#ff5cc8', '#ffffff', '#b9cdff', '#ff9ee0']
 const BULB_COUNT = 18
 const CONFETTI_SECONDS = 9
 
@@ -146,11 +146,11 @@ function Tree({ x, y, scale }) {
       <rect x="-5" y="-12" width="10" height="16" fill="#3b2a24" />
       <path d="M0-120 26-76H14L38-42H22L48-8H-48L-22-42H-38L-14-76H-26Z" fill="#145249" />
       <path d="M0-120 26-76H14L38-42H22L48-8H0Z" fill="#0d3d38" />
-      <circle cx="-12" cy="-60" r="4" fill="#ff5d5d" />
-      <circle cx="12" cy="-48" r="4" fill="#ffd166" />
-      <circle cx="-20" cy="-22" r="4" fill="#7cc4ff" />
-      <circle cx="22" cy="-20" r="4" fill="#ff5d5d" />
-      <path d="m0-136 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1Z" fill="#ffd166" />
+      <circle cx="-12" cy="-60" r="4" fill="#ff5cc8" />
+      <circle cx="12" cy="-48" r="4" fill="#ffffff" />
+      <circle cx="-20" cy="-22" r="4" fill="#4f8cff" />
+      <circle cx="22" cy="-20" r="4" fill="#9b5cff" />
+      <path d="m0-136 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1Z" fill="#ffffff" />
     </g>
   )
 }
@@ -174,14 +174,14 @@ function Celebration({ name, onClose }) {
   return (
     <dialog ref={dialogRef} className="celebration" aria-labelledby="celebration-title" onClose={onClose}>
       <svg className="hills" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <path d="M0 190Q220 90 480 170T900 140T1200 180V320H0Z" fill="#27506e" />
+        <path d="M0 190Q220 90 480 170T900 140T1200 180V320H0Z" fill="#3a1d6e" />
         <Tree x={250} y={215} scale={0.8} />
         <Tree x={345} y={228} scale={1.05} />
         <Tree x={475} y={232} scale={0.7} />
         <Tree x={730} y={256} scale={0.95} />
         <Tree x={860} y={262} scale={1.1} />
         <Tree x={960} y={262} scale={0.75} />
-        <path d="M0 240Q300 170 620 235T1200 215V320H0Z" fill="#dcebf5" />
+        <path d="M0 240Q300 170 620 235T1200 215V320H0Z" fill="#e6e0ff" />
         <path d="M0 285Q360 225 720 280T1200 265V320H0Z" fill="#ffffff" />
       </svg>
 

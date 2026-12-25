@@ -52,10 +52,11 @@ function toWords(text) {
 }
 
 // faqList is whichever FAQs are on screen: from Supabase, or the local ones above.
-export function getDemoReply(text, faqList = faqs) {
+// Returns the FAQ that best fits the message, or null when nothing fits.
+export function findFaq(text, faqList = faqs) {
   const asked = text.trim().toLowerCase()
   const exact = faqList.find((faq) => faq.question.toLowerCase() === asked)
-  if (exact) return exact.answer
+  if (exact) return exact
 
   // Otherwise pick the question sharing the most words with the message.
   const words = new Set(toWords(text))
@@ -68,9 +69,12 @@ export function getDemoReply(text, faqList = faqs) {
       bestScore = score
     }
   }
-  if (best) return best.answer
+  if (best) return best
 
   const rule = keywordReplies.find((item) => item.words.some((word) => words.has(word)))
-  const faq = rule && faqList.find((item) => item.id === rule.faqId)
-  return faq ? faq.answer : fallbackReply
+  return (rule && faqList.find((item) => item.id === rule.faqId)) ?? null
+}
+
+export function getDemoReply(text, faqList = faqs) {
+  return findFaq(text, faqList)?.answer ?? fallbackReply
 }

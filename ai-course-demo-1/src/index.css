@@ -1,18 +1,36 @@
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --sunken: #f3f5f4;
-  --text: #0e1716;
-  --muted: #55625f;
-  --border: #dfe5e3;
-  --brand: #0b7a6e;
-  --brand-ink: #ffffff;
-  --brand-soft: #e2f3ef;
-  --hero: #073b37;
-  --hero-text: #ffffff;
-  --hero-muted: #b5d6d0;
-  --accent: #ffd166;
+  color-scheme: dark;
+
+  /* Palette: blue, purple, pink and white on deep space navy */
+  --blue: #4f8cff;
+  --purple: #9b5cff;
+  --pink: #ff5cc8;
+  --white: #ffffff;
+  --gradient: linear-gradient(120deg, var(--blue), var(--purple) 50%, var(--pink));
+
+  --bg: #070a1f;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --sunken: rgba(255, 255, 255, 0.06);
+  --text: #f5f6ff;
+  --muted: #a9aed6;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --brand: var(--purple);
+  --glow: 0 0 0 1px rgba(155, 92, 255, 0.45), 0 18px 50px -18px rgba(155, 92, 255, 0.6);
+
+  /* Theme-dependent surfaces (see the gray and light themes below) */
+  --header-bg: rgba(10, 14, 40, 0.55);
+  --field-bg: rgba(5, 8, 26, 0.6);
+  --chat-bg: rgba(12, 16, 44, 0.7);
+  --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  --category-text: #b9cdff;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --aura-blue: rgba(79, 140, 255, 0.28);
+  --aura-pink: rgba(255, 92, 200, 0.22);
+  --aura-purple: rgba(155, 92, 255, 0.22);
+  --shadow: rgba(0, 0, 0, 0.8);
+  --snow: 255, 255, 255;
 
   font-family: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.55;
@@ -21,19 +39,52 @@
   -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1312;
-    --surface: #141d1c;
-    --sunken: #1b2625;
-    --text: #edf3f1;
-    --muted: #9fb0ac;
-    --border: #2a3836;
-    --brand: #4fd1b5;
-    --brand-ink: #06231f;
-    --brand-soft: #17332f;
-    --hero: #062c29;
-  }
+/* Gray: a soft charcoal slate with the same accents */
+:root[data-theme='gray'] {
+  color-scheme: dark;
+  --bg: #24262e;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --sunken: rgba(255, 255, 255, 0.07);
+  --text: #eef0f5;
+  --muted: #a8adbb;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --header-bg: rgba(44, 47, 56, 0.7);
+  --field-bg: rgba(20, 22, 28, 0.55);
+  --chat-bg: rgba(40, 43, 52, 0.85);
+  --category-text: #c3d3ff;
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --aura-blue: rgba(79, 140, 255, 0.1);
+  --aura-pink: rgba(255, 92, 200, 0.08);
+  --aura-purple: rgba(155, 92, 255, 0.1);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --snow: 255, 255, 255;
+}
+
+/* Light: bright paper with gentle colour washes */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f5fb;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-strong: #eef0f8;
+  --sunken: rgba(20, 23, 51, 0.06);
+  --text: #15183a;
+  --muted: #5b6085;
+  --border: rgba(20, 23, 51, 0.1);
+  --border-strong: rgba(20, 23, 51, 0.2);
+  --glow: 0 0 0 1px rgba(155, 92, 255, 0.4), 0 18px 40px -20px rgba(155, 92, 255, 0.45);
+  --header-bg: rgba(255, 255, 255, 0.72);
+  --field-bg: #ffffff;
+  --chat-bg: rgba(255, 255, 255, 0.88);
+  --card-bg: linear-gradient(160deg, #ffffff, rgba(255, 255, 255, 0.6));
+  --category-text: #2f5fd0;
+  --grid-line: rgba(20, 23, 51, 0.05);
+  --aura-blue: rgba(79, 140, 255, 0.16);
+  --aura-pink: rgba(255, 92, 200, 0.12);
+  --aura-purple: rgba(155, 92, 255, 0.12);
+  --shadow: rgba(20, 23, 51, 0.25);
+  --snow: 132, 150, 230;
 }
 
 * {
@@ -43,6 +94,29 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60vw 50vh at 10% -10%, var(--aura-blue), transparent 70%),
+    radial-gradient(50vw 45vh at 95% 5%, var(--aura-pink), transparent 70%),
+    radial-gradient(70vw 60vh at 50% 110%, var(--aura-purple), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  /* Its own layer, so the grid and the snow (z-index -1) sit above this background */
+  isolation: isolate;
+}
+
+/* Faint tech grid over the whole page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 80%);
+  pointer-events: none;
 }
 
 h1,
@@ -60,6 +134,11 @@ input {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(255, 92, 200, 0.4);
+  color: var(--white);
 }

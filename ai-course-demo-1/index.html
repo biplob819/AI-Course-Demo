@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sahaay – Customer Support Demo</title>
+    <script>
+      // Apply the saved colour theme before the page paints. Keep the key in
+      // step with THEME_KEY in src/App.jsx.
+      try {
+        var saved = localStorage.getItem('sahaay-theme')
+        if (saved === 'gray' || saved === 'light') {
+          document.documentElement.dataset.theme = saved
+        }
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

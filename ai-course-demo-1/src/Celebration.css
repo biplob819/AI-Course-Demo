@@ -13,7 +13,7 @@ html:has(.celebration[open]) {
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: linear-gradient(#0b1e3f, #1f4a70 75%);
+  background: linear-gradient(#070a1f, #2a1460 55%, #5b1f6e 85%);
   color: #fff;
 }
 
@@ -44,11 +44,11 @@ html:has(.celebration[open]) {
   inset: 0 0 auto;
   display: flex;
   justify-content: space-around;
-  border-top: 3px solid #0a1730;
+  border-top: 3px solid #070a1f;
 }
 
 .bulb {
-  --glow: #ffd166;
+  --glow: #ffffff;
   width: 11px;
   height: 18px;
   margin-top: 6px;
@@ -64,15 +64,15 @@ html:has(.celebration[open]) {
 }
 
 .bulb:nth-child(4n + 2) {
-  --glow: #ff5d5d;
+  --glow: #ff5cc8;
 }
 
 .bulb:nth-child(4n + 3) {
-  --glow: #4fd1b5;
+  --glow: #9b5cff;
 }
 
 .bulb:nth-child(4n) {
-  --glow: #7cc4ff;
+  --glow: #4f8cff;
 }
 
 /* Greeting */
@@ -80,12 +80,16 @@ html:has(.celebration[open]) {
   position: relative;
   padding: 0 20px 22vh;
   text-align: center;
-  text-shadow: 0 2px 18px rgba(6, 18, 40, 0.65);
+  text-shadow: 0 2px 18px rgba(7, 10, 31, 0.7);
 }
 
 .wish-year {
   margin: 0;
-  color: #ffd166;
+  background: linear-gradient(120deg, #4f8cff, #9b5cff 50%, #ff5cc8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
   font-size: clamp(5rem, 20vw, 11rem);
   font-weight: 800;
   letter-spacing: -0.06em;
@@ -110,13 +114,13 @@ html:has(.celebration[open]) {
   border: 0;
   border-radius: 999px;
   background: #fff;
-  color: #0b1e3f;
+  color: #2a1460;
   font-weight: 700;
   cursor: pointer;
 }
 
 .wish button:focus-visible {
-  outline: 3px solid #ffd166;
+  outline: 3px solid #ff5cc8;
   outline-offset: 3px;
 }
 
